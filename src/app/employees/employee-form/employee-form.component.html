@@ -1,0 +1,84 @@
+<h2>Add Employee</h2>
+
+<form [formGroup]="employeeForm" (ngSubmit)="saveEmployee()">
+
+  <div>
+    <label>First Name</label>
+
+    <input
+      type="text"
+      formControlName="firstName"
+    />
+
+    @if (employeeForm.controls.firstName.touched &&
+         employeeForm.controls.firstName.hasError('required')) {
+      <div class="error">
+        First Name is required
+      </div>
+    }
+  </div>
+
+
+  <div>
+    <label>Last Name</label>
+
+    <input
+      type="text"
+      formControlName="lastName"
+    />
+
+    @if (employeeForm.controls.lastName.touched &&
+         employeeForm.controls.lastName.hasError('required')) {
+      <div class="error">
+        Last Name is required
+      </div>
+    }
+  </div>
+
+
+  <div>
+    <label>Salary</label>
+
+    <input
+      type="number"
+      formControlName="salary"
+    />
+
+    @if (employeeForm.controls.salary.touched &&
+         employeeForm.controls.salary.hasError('required')) {
+      <div class="error">
+        Salary is required
+      </div>
+    }
+
+    @if (employeeForm.controls.salary.touched &&
+         employeeForm.controls.salary.hasError('min')) {
+      <div class="error">
+        Salary must be greater than 0
+      </div>
+    }
+  </div>
+
+
+  <div>
+    <label>Department</label>
+
+    <input
+      type="text"
+      formControlName="department"
+    />
+
+    @if (employeeForm.controls.department.touched &&
+         employeeForm.controls.department.hasError('required')) {
+      <div class="error">
+        Department is required
+      </div>
+    }
+  </div>
+
+
+  <button type="submit">
+    Save
+  </button>
+
+</form>
